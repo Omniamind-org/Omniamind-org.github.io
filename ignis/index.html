@@ -10,9 +10,9 @@
   <meta property="og:image" content="img/painel.webp">
   <link rel="icon" href="../assets/img/favicon.png?v=3" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=3">
-  <script>try{if(localStorage.getItem('omniamind-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('omniamind-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="../assets/css/site.css?v=6">
-  <script src="../assets/js/neural.js?v=2" defer></script>
+  <script src="../assets/js/neural.js?v=4" defer></script>
 </head>
 <body style="--accent-d:#ff6b3d; --accent2-d:#facc15; --accent-l:#c2410c; --accent2-l:#b45309;">
   <header class="topbar">

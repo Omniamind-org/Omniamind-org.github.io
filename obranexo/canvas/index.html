@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<script>try{if(localStorage.getItem('omniamind-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>try{var t=localStorage.getItem('omniamind-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -197,7 +197,7 @@ html[data-theme="light"] .sitebar nav a[aria-current="page"] { border-color: #0e
 html[data-theme="light"] .sitebar .theme-toggle { border-color: rgba(58,24,104,.3); background: rgba(255,255,255,.7); color: #3a1868; }
 </style>
 <link rel="icon" href="../../assets/img/favicon.png?v=3" type="image/png">
-<script src="../../assets/js/neural.js?v=2" defer></script>
+<script src="../../assets/js/neural.js?v=4" defer></script>
 </head>
 <body>
 <header class="sitebar">

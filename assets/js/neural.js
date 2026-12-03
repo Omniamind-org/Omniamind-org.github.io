@@ -349,12 +349,32 @@
       buttons[i].addEventListener('click', function () {
         var next = isLight() ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('omniamind-theme', next); } catch (e) {}
+        // Choosing the same mode as the system clears the override, so the site follows the system again
+        var systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        try {
+          if (next === (systemLight ? 'light' : 'dark')) localStorage.removeItem('omniamind-theme');
+          else localStorage.setItem('omniamind-theme', next);
+        } catch (e) {}
         sync();
         document.dispatchEvent(new Event('omniamind-theme'));
       });
     }
     sync();
+
+    // With no manual choice saved, follow the visitor's system setting live
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    if (mq) {
+      var follow = function () {
+        var saved = null;
+        try { saved = localStorage.getItem('omniamind-theme'); } catch (e) {}
+        if (saved === 'light' || saved === 'dark') return;
+        document.documentElement.setAttribute('data-theme', mq.matches ? 'light' : 'dark');
+        sync();
+        document.dispatchEvent(new Event('omniamind-theme'));
+      };
+      if (mq.addEventListener) mq.addEventListener('change', follow);
+      else if (mq.addListener) mq.addListener(follow);
+    }
   }
 
   function init() {
