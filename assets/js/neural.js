@@ -7,6 +7,8 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function isLight() { return document.documentElement.getAttribute('data-theme') === 'light'; }
+
   function hexToRgb(hex) {
     var h = hex.trim().replace('#', '');
     if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
@@ -62,6 +64,7 @@
 
     if (reduceMotion) {
       this.draw(0);
+      document.addEventListener('omniamind-theme', function () { self.draw(0); });
       return;
     }
     if ('IntersectionObserver' in window) {
@@ -202,6 +205,7 @@
 
   NeuralField.prototype.draw = function () {
     var ctx = this.ctx, nodes = this.nodes, max = this.linkDist, max2 = max * max, p = this.pointer;
+    var light = isLight(), lineBoost = light ? 1.5 : 1;
     ctx.clearRect(0, 0, this.w, this.h);
     ctx.lineCap = 'round';
 
@@ -213,7 +217,7 @@
         if (d2 > max2) continue;
         var t = 1 - Math.sqrt(d2) / max;
         var glow = Math.max(a.energy, b.energy);
-        ctx.strokeStyle = rgba(ca, 0.05 + t * 0.16 + glow * t * 0.35);
+        ctx.strokeStyle = rgba(ca, (0.05 + t * 0.16) * lineBoost + glow * t * 0.35);
         ctx.lineWidth = 0.6 + glow * t * 1.2;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -252,9 +256,9 @@
       ctx.moveTo(tx, ty);
       ctx.lineTo(x, y);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillStyle = light ? rgba(c, 1) : 'rgba(255,255,255,0.9)';
       ctx.beginPath();
-      ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+      ctx.arc(x, y, light ? 2 : 1.6, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -271,7 +275,9 @@
         ctx.arc(n.x, n.y, halo, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.fillStyle = n.energy > 0.3 ? 'rgba(255,255,255,' + (0.6 + n.energy * 0.4).toFixed(2) + ')' : rgba(cn, 0.75);
+      ctx.fillStyle = n.energy > 0.3
+        ? (light ? rgba(cn, 1) : 'rgba(255,255,255,' + (0.6 + n.energy * 0.4).toFixed(2) + ')')
+        : rgba(cn, light ? 0.85 : 0.75);
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r + n.energy * 1.4, 0, Math.PI * 2);
       ctx.fill();
@@ -328,8 +334,32 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // Light / dark switch; the choice is remembered across pages and visits
+  function initThemeToggle() {
+    var buttons = document.querySelectorAll('.theme-toggle');
+    var sync = function () {
+      var light = isLight();
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-pressed', light ? 'true' : 'false');
+        buttons[i].setAttribute('title', light ? 'Mudar para o modo escuro' : 'Mudar para o modo claro');
+        buttons[i].setAttribute('aria-label', light ? 'Mudar para o modo escuro' : 'Mudar para o modo claro');
+      }
+    };
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        var next = isLight() ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('omniamind-theme', next); } catch (e) {}
+        sync();
+        document.dispatchEvent(new Event('omniamind-theme'));
+      });
+    }
+    sync();
+  }
+
   function init() {
     document.documentElement.classList.add('js');
+    initThemeToggle();
     initFields();
     initReveal();
     initGlow();

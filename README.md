@@ -11,8 +11,8 @@ Site da Omniamind e páginas dos produtos, publicado pelo GitHub Pages em https:
 | `/ignis/` | Ignis |
 
 HTML e CSS estáticos, sem etapa de build: o Pages publica o conteúdo da branch `main` como está.
-O estilo comum fica em `assets/css/site.css` (tema escuro de rede neural) e a animação dos neurônios em `assets/js/neural.js`;
-cada página define a própria cor em `--accent` no `<body>` e as cores da rede no `data-colors` do `<canvas class="neural">`.
+O estilo comum fica em `assets/css/site.css` (tema escuro de rede neural, com modo claro em `html[data-theme="light"]`) e a animação dos neurônios em `assets/js/neural.js`;
+cada página define as próprias cores em `--accent-d` (modo escuro) e `--accent-l` (modo claro) no `<body>` e as cores da rede no `data-colors` do `<canvas class="neural">`.
 
 ## Ver localmente
 
