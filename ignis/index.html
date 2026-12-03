@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ignis — detecção e combate a incêndios no Cerrado · Omniamind</title>
+  <meta name="description" content="O Ignis detecta focos de incêndio por visão computacional, prevê a propagação do fogo e coordena uma frota de drones para o combate no Cerrado.">
+  <meta property="og:title" content="Ignis — ver o fogo antes que ele se espalhe">
+  <meta property="og:description" content="Detecção por visão computacional, previsão de propagação e coordenação de drones.">
+  <meta property="og:image" content="img/painel.webp">
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body style="--accent:#c7361b; --accent-soft:#fdeee9;">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="brand-mark">O</span>Omniamind <small>/ Ignis</small></a>
+      <nav class="nav" aria-label="Produtos">
+        <a href="../aprendu/">Aprendu</a>
+        <a href="../obranexo/">ObraNexo</a>
+        <a href="./" aria-current="page">Ignis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Meio ambiente · Protótipo</span>
+          <h1>Ver o fogo antes que ele se espalhe.</h1>
+          <p class="lede">
+            O Ignis é uma central de operações contra incêndios florestais no Cerrado. Ele detecta focos por visão
+            computacional nas imagens de drones e câmeras, prevê para onde o fogo vai com base no vento e no terreno
+            e coordena a frota de drones até o foco.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://ignis-smoky.vercel.app" rel="noopener">Abrir o protótipo</a>
+            <a class="btn btn-ghost" href="#recursos">Ver recursos</a>
+          </div>
+        </div>
+        <div class="hero-logo"><img src="img/logo.png" alt="Logo do Ignis"></div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <figure>
+          <div class="shot"><img src="img/painel.webp" alt="Painel do Ignis com o feed de detecção ao vivo, o mapa de previsão de propagação e o nível de risco" loading="lazy"></div>
+          <figcaption>Painel de operações: detecção ao vivo, mapa de propagação, nível de risco e registros do sistema.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Recursos</div>
+          <h2>Da primeira fumaça ao relatório do incidente</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="icon" aria-hidden="true">◉</div><h3>Detecção ao vivo</h3><p>Um modelo de visão computacional (YOLOv8) identifica fogo no vídeo de drones e câmeras fixas e marca cada foco com a confiança da detecção.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">➶</div><h3>Previsão de propagação</h3><p>Uma simulação do Cerrado considera vento, combustível, rios, lagos e aceiros para mostrar para onde o fogo tende a avançar.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">✈</div><h3>Frota de drones</h3><p>Bateria, sinal, altitude e missão de cada drone. O operador despacha o drone mais adequado para o foco livre mais próximo, e ele volta sozinho à base quando a bateria fica crítica.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">▤</div><h3>Análise e relatórios com IA</h3><p>Índice de risco por setor, tendências de intensidade e relatórios de incidente gerados automaticamente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Simulação interativa</div>
+          <h2>Planeje a resposta antes de decolar</h2>
+          <p>No modo de operação, o mapa vira um ambiente de teste da estratégia de combate.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div><h3>Marque focos e aceiros</h3><p>Desenhe novos focos de incêndio ou barreiras de terra direto no mapa.</p></div></div>
+          <div class="step"><div><h3>Despache os drones</h3><p>Cada drone voa até um foco diferente, e a área por onde ele passa deixa de queimar.</p></div></div>
+          <div class="step"><div><h3>Acompanhe o resultado</h3><p>Focos ativos, área queimada e nível de ameaça são atualizados em tempo real.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Experimente o Ignis</h2>
+            <p>O protótipo roda direto no navegador, sem instalação.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://ignis-smoky.vercel.app" rel="noopener">Abrir o protótipo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Ignis é um produto <a href="../">Omniamind</a></span>
+      <nav aria-label="Rodapé">
+        <a href="../aprendu/">Aprendu</a>
+        <a href="../obranexo/">ObraNexo</a>
+        <a href="https://github.com/Omniamind-org" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
