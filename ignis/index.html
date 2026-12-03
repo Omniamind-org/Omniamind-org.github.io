@@ -9,9 +9,10 @@
   <meta property="og:description" content="Detecção por visão computacional, previsão de propagação e coordenação de drones.">
   <meta property="og:image" content="img/painel.webp">
   <link rel="icon" href="img/logo.png" type="image/png">
-  <link rel="stylesheet" href="../assets/css/site.css?v=2">
+  <link rel="stylesheet" href="../assets/css/site.css?v=3">
+  <script src="../assets/js/neural.js?v=1" defer></script>
 </head>
-<body style="--accent:#c7361b; --accent-soft:#fdeee9;">
+<body style="--accent:#ff6b3d; --accent-2:#facc15;">
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="../"><img class="brand-logo" style="height:32px;width:auto" src="../assets/img/omniamind-mark.png" alt="" width="47" height="32">Omniamind <small>/ Ignis</small></a>
@@ -26,10 +27,11 @@
 
   <main>
     <section class="hero">
+      <canvas class="neural" data-colors="#e11d48,#ff6b3d,#facc15" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Meio ambiente · Protótipo</span>
-          <h1>Ver o fogo antes que ele se espalhe.</h1>
+          <h1>Ver o fogo <span class="accent-text">antes que ele se espalhe.</span></h1>
           <p class="lede">
             O Ignis é uma central de operações contra incêndios florestais no Cerrado. Ele detecta focos por visão
             computacional nas imagens de drones e câmeras, prevê para onde o fogo vai com base no vento e no terreno

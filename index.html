@@ -11,7 +11,8 @@
   <meta property="og:image" content="https://omniamind-org.github.io/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/site.css?v=2">
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <script src="assets/js/neural.js?v=1" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -29,10 +30,11 @@
 
   <main>
     <section class="hero">
+      <canvas class="neural" data-colors="#2f8bff,#8b5cf6,#ff8a3d" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div>
         <span class="eyebrow">Omniamind</span>
-        <h1>Inteligência artificial feita para ser usada.</h1>
+        <h1>Inteligência artificial <span class="gradient-text">feita para ser usada.</span></h1>
         <p class="lede">
           Criamos produtos de IA para quem precisa decidir e para quem quer se divertir: redes de ensino,
           licitações públicas, combate a incêndios no Cerrado e vídeos em que você vira o protagonista.
@@ -40,8 +42,9 @@
         <div class="actions">
           <a class="btn btn-primary" href="#produtos">Conheça os produtos</a>
         </div>
+        <p class="hero-hint">Passe o cursor sobre a rede ou toque nela para disparar um sinal.</p>
         </div>
-        <img class="hero-brand" style="height:auto" src="assets/img/omniamind-logo.png" alt="Logo da Omniamind" width="672" height="409">
+        <img class="hero-brand" style="height:auto" src="assets/img/omniamind-logo-light.png" alt="Logo da Omniamind" width="672" height="409">
       </div>
     </section>
 
@@ -54,7 +57,7 @@
         </div>
 
         <div class="grid grid-2">
-          <a class="product" href="aprendu/" style="--p-accent:#2563c9; --p-soft:#eaf2fd;">
+          <a class="product" href="aprendu/" style="--p-accent:#6ea8ff;">
             <div class="product-top"><img src="aprendu/img/logo.png" alt="Logo do Aprendu"></div>
             <div class="product-body">
               <h3>Aprendu</h3>
@@ -63,7 +66,7 @@
             </div>
           </a>
 
-          <a class="product" href="obranexo/" style="--p-accent:#00877d; --p-soft:#e2f4f2;">
+          <a class="product" href="obranexo/" style="--p-accent:#2dd4bf;">
             <div class="product-top"><img class="wide" src="obranexo/img/logo.png" alt="Logo do ObraNexo"></div>
             <div class="product-body">
               <h3>ObraNexo</h3>
@@ -72,7 +75,7 @@
             </div>
           </a>
 
-          <a class="product" href="ignis/" style="--p-accent:#c7361b; --p-soft:#fdeee9;">
+          <a class="product" href="ignis/" style="--p-accent:#ff7a50;">
             <div class="product-top"><img src="ignis/img/logo.png" alt="Logo do Ignis"></div>
             <div class="product-body">
               <h3>Ignis</h3>
@@ -81,8 +84,8 @@
             </div>
           </a>
 
-          <a class="product" href="https://viravoce.com/" rel="noopener" style="--p-accent:#3f6212; --p-soft:#f3fcd6;">
-            <div class="product-top"><img src="assets/img/produtos/viravoce.svg" alt="Logo do Vira Você"></div>
+          <a class="product" href="https://viravoce.com/" rel="noopener" style="--p-accent:#d3f95c;">
+            <div class="product-top"><img class="bare" src="assets/img/produtos/viravoce.svg" alt="Logo do Vira Você"></div>
             <div class="product-body">
               <h3>Vira Você</h3>
               <p>Um vídeo e uma foto: a IA troca quem aparece no vídeo por você, por quem você quiser ou pelo seu pet. Sem assinatura, com pagamento no Pix.</p>
