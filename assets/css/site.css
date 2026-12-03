@@ -75,7 +75,7 @@ html:not(.js) .topbar {
   text-decoration: none;
   font-size: 18px;
 }
-.brand-logo { height: 32px; width: auto; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.45)); }
+.brand-logo { height: 36px; width: auto; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.35)); }
 .brand small { font-weight: 500; color: var(--ink-3); font-size: 14px; }
 .nav { display: flex; gap: 6px; font-size: 14px; }
 .nav a {
