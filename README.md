@@ -9,6 +9,7 @@ Site da Omniamind e páginas dos produtos, publicado pelo GitHub Pages em https:
 | `/obranexo/` | ObraNexo |
 | `/obranexo/canvas/` | Business Model Canvas do ObraNexo (cópia de `obranexo/bmc/site/`) |
 | `/ignis/` | Ignis |
+| `/viravoce/` | Vira Você (os botões levam a https://viravoce.com) |
 
 HTML e CSS estáticos, sem etapa de build: o Pages publica o conteúdo da branch `main` como está.
 O estilo comum fica em `assets/css/site.css` (tema escuro de rede neural, com modo claro em `html[data-theme="light"]`) e a animação dos neurônios em `assets/js/neural.js`;
