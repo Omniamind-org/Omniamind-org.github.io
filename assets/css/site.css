@@ -402,6 +402,8 @@ section.alt::before {
 .card { padding: 26px; }
 .card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.status { display: inline-block; margin: 0 0 10px; padding: 3px 9px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--ink-3); border: 1px solid var(--line); border-radius: var(--radius); }
+.status.live { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .card .icon {
   position: relative;
   width: 44px;
