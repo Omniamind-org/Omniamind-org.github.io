@@ -655,6 +655,7 @@ footer .legal { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--ink-3
   .hero-logo { width: 220px; justify-self: start; }
   section { padding: 72px 0; }
   .cta { padding: 36px 28px; }
+  .cta .btn { max-width: 100%; padding-inline: 16px; font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-width: 640px) {
   .topbar .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
